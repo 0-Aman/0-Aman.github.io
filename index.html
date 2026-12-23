@@ -1,19 +1,280 @@
-<!doctype html><html><head><meta charset="utf-8">
-<title>AI Startup - products</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aman Jha | AI/ML Portfolio</title>
 <style>
-body{font-family:system-ui;max-width:900px;margin:40px auto;padding:0 20px;color:#222;background:#fafafa}
-h1{color:#6366f1} li{padding:10px;background:#fff;margin:8px 0;border-radius:8px}
-a{color:#6366f1;text-decoration:none;font-weight:bold} a:hover{text-decoration:underline}
-.hero{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;padding:30px;border-radius:12px;margin-bottom:30px}
-</style></head><body>
-<div class="hero"><h1>AI Startup Pipeline</h1>
-<p>Auto-built products by an autonomous pipeline. Each product is fully trained and the code lives in its own public GitHub repo.</p></div>
-<h2>Products (6)</h2>
-<ul><li><a href="agriguide/">agriguide</a></li>
-<li><a href="autonomous_stock_trader/">autonomous_stock_trader</a></li>
-<li><a href="e-commerce_product_recommendation_engine/">e-commerce_product_recommendation_engine</a></li>
-<li><a href="edugenie/">edugenie</a></li>
-<li><a href="personalized_marketing_chatbot/">personalized_marketing_chatbot</a></li>
-<li><a href="realestatepriceforecaster/">realestatepriceforecaster</a></li></ul>
-<p><small>Built with the free AI startup pipeline - no paid APIs, no paid hosting.</small></p>
-</body></html>
+:root{--bg:#0a0f1e;--card:#121a2e;--text:#e6ebf5;--muted:#93a0b8;--accent:#38bdf8;--accent2:#a78bfa;--line:#22304f}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:rgba(10,15,30,.92);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.3rem}
+.accent{color:var(--accent)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a:hover{color:var(--accent)}
+#menu{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+section{max-width:1100px;margin:auto;padding:70px 24px}
+h2{font-size:2rem;text-align:center;margin-bottom:36px}
+h3{line-height:1.35}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:50px;min-height:85vh}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.15}
+.role{font-size:1.35rem;color:var(--accent2);min-height:2.2rem;margin:10px 0}
+.muted{color:var(--muted)}
+.avatar{width:300px;height:300px;flex-shrink:0;border-radius:50%;padding:6px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 60px rgba(56,189,248,.35)}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{padding:10px 22px;border-radius:30px;border:1px solid var(--accent);font-weight:600;transition:.25s}
+.btn:hover,.btn.fill{background:var(--accent);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.stat{text-align:center}
+.stat b{display:block;font-size:2rem;color:var(--accent)}
+.stats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:30px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:.8rem;padding:4px 12px;border-radius:20px;background:#1b2745;color:var(--accent)}
+.project{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:2/1;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:linear-gradient(135deg,#1e3a5f,#3b2a6b)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.body{padding:22px;flex:1;display:flex;flex-direction:column;gap:12px}
+.body ul{padding-left:18px;color:var(--muted);font-size:.93rem}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;color:var(--accent);font-weight:600}
+.center{text-align:center}
+footer{text-align:center;padding:26px;border-top:1px solid var(--line);color:var(--muted)}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:768px){
+  .hero{flex-direction:column-reverse;justify-content:center;text-align:center}
+  .btns{justify-content:center}
+  .avatar{width:220px;height:220px}
+  #menu{display:block}
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:center;padding:20px;background:var(--bg)}
+  nav ul.open{display:flex}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="logo">Aman<span class="accent">.Jha</span></a>
+  <button id="menu" aria-label="Menu">☰</button>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div>
+    <p class="muted">Hello, I'm</p>
+    <h1>Aman <span class="accent">Jha</span></h1>
+    <p class="role" id="typed"></p>
+    <p class="muted">Building practical, privacy-first AI with LLMs, RAG and machine learning.<br>📍 Jaipur, Rajasthan, India</p>
+    <div class="btns">
+      <a class="btn fill" href="#projects">View Projects</a>
+      <a class="btn" href="resume.pdf" download>Download Resume</a>
+      <a class="btn" href="https://github.com/0-Aman" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/aman-jha-181571309" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="avatar"><img src="https://github.com/0-Aman.png?size=600" alt="Aman Jha"></div>
+</section>
+
+<section id="about" class="reveal">
+  <h2>About <span class="accent">Me</span></h2>
+  <p class="center muted">I'm an AI/ML Engineering student specializing in Generative AI, Large Language Models, Retrieval-Augmented Generation and predictive machine learning. I have hands-on experience with QLoRA fine-tuning of 7B-parameter models, semantic retrieval pipelines, vector databases and privacy-first AI applications.</p>
+  <div class="grid stats">
+    <div class="card stat"><b>7B</b>Parameter model fine-tuned</div>
+    <div class="card stat"><b>6,765</b>Chunks indexed for RAG</div>
+    <div class="card stat"><b>69%</b>Model size reduction</div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <h2>Technical <span class="accent">Skills</span></h2>
+  <div class="grid" id="skillGrid"></div>
+</section>
+
+<section id="projects">
+  <h2>Featured <span class="accent">Projects</span></h2>
+  <div class="grid" id="featured"></div>
+  <h2 style="margin-top:70px">More on <span class="accent">GitHub</span></h2>
+  <p class="center muted" id="status">Loading repositories...</p>
+  <div class="grid" id="repos"></div>
+</section>
+
+<section id="education" class="reveal">
+  <h2>Education & <span class="accent">Certifications</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🎓 B.Tech, CSE (AI & ML)</h3>
+      <p>Jagannath University, Jaipur</p>
+      <p class="muted">2024 – 2028</p>
+    </div>
+    <div class="card">
+      <h3>📜 IBM</h3>
+      <p>Data Science Foundations Level 2 (V2)</p>
+    </div>
+    <div class="card">
+      <h3>📜 Simplilearn</h3>
+      <p>Artificial Intelligence & Machine Learning Professional Programs</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal center">
+  <h2>Get In <span class="accent">Touch</span></h2>
+  <p class="muted">Open to internships, collaborations and AI projects.</p>
+  <div class="btns" style="justify-content:center">
+    <a class="btn fill" href="mailto:amankumarj337@gmail.com">Email Me</a>
+    <a class="btn" href="https://www.linkedin.com/in/aman-jha-181571309" target="_blank" rel="noopener">Connect on LinkedIn</a>
+  </div>
+</section>
+
+<footer>© 2026 Aman Jha</footer>
+
+<script>
+const USER = "0-Aman";
+const OLLAMA_URL = "";
+const HUGGINGFACE_URL = "";
+
+const skills = {
+  "Programming": ["Python","SQL","Pandas","NumPy"],
+  "AI / ML": ["PyTorch","Scikit-learn","XGBoost","NLP","Machine Learning","Deep Learning"],
+  "Generative AI": ["LLMs","RAG","QLoRA","LoRA","Fine-Tuning","Prompt Engineering","Embeddings"],
+  "Frameworks": ["LangChain","Hugging Face","Unsloth","FastAPI","Streamlit"],
+  "Vector & Graph DBs": ["FAISS","ChromaDB","Neo4j","Knowledge Graphs"],
+  "Deployment & Tools": ["Ollama","GGUF","OpenCV"]
+};
+
+const featured = [
+  { title: "Expert Vaidya – Offline Medical AI", icon: "🩺", repo: "", keys: ["vaidya"],
+    tags: ["Qwen2.5-7B","QLoRA","Unsloth","FAISS","GGUF","Ollama"],
+    points: [
+      "Fine-tuned Qwen2.5-7B-Instruct with QLoRA, reducing training loss from 1.85 to 0.72 in 35 steps",
+      "Dual-layer FAISS RAG pipeline: 1,492 pages, 6,765 chunks",
+      "Python safety guardrails covering 21 risk patterns",
+      "Quantized from 15.3 GB to 4.68 GB (GGUF Q4_K_M)",
+      "Published on Ollama with English, Hindi and Hinglish support"
+    ],
+    links: { "Ollama": OLLAMA_URL, "Hugging Face": HUGGINGFACE_URL } },
+  { title: "Offline AI Study Assistant", icon: "📚", repo: "", keys: ["study"],
+    tags: ["Python","LangChain","ChromaDB","Ollama","RAG"],
+    points: [
+      "Privacy-preserving question answering over university PDFs and handwritten notes",
+      "Document chunking, semantic search and local LLM inference"
+    ], links: {} },
+  { title: "Smart Placement Prediction & Interview Analysis", icon: "🎯", repo: "", keys: ["placement","interview"],
+    tags: ["Python","XGBoost","NLP","OpenCV"],
+    points: [
+      "End-to-end placement probability prediction with resume parsing and skill extraction",
+      "Facial and behavioral analysis in mock interviews"
+    ], links: {} }
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tags = list => `<div class="tags">${list.map(t => `<span>${esc(t)}</span>`).join("")}</div>`;
+const link = (label, url) => `<a href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>`;
+
+$("#skillGrid").innerHTML = Object.entries(skills)
+  .map(([name, list]) => `<div class="card"><h3 style="margin-bottom:14px">${esc(name)}</h3>${tags(list)}</div>`).join("");
+
+$("#featured").innerHTML = featured.map((p, i) => `
+  <article class="card project">
+    <div class="thumb" id="thumb${i}">${p.icon}</div>
+    <div class="body">
+      <h3>${esc(p.title)}</h3>
+      ${tags(p.tags)}
+      <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="links" id="links${i}">${Object.entries(p.links).filter(([, u]) => u).map(([n, u]) => link(n, u)).join("")}</div>
+    </div>
+  </article>`).join("");
+
+async function addImage(box, repo) {
+  const img = new Image();
+  img.alt = repo.name + " preview";
+  img.onerror = () => img.remove();
+  img.src = `https://opengraph.githubassets.com/1/${USER}/${repo.name}`;
+  box.appendChild(img);
+
+  try {
+    const base = `https://raw.githubusercontent.com/${USER}/${repo.name}/${repo.default_branch}/`;
+    const res = await fetch(base + "README.md");
+    if (!res.ok) return;
+    const found = [...(await res.text()).matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)|<img[^>]+src=["']([^"']+)["']/gi)]
+      .map(m => m[1] || m[2])
+      .find(src => !/shields\.io|badge|\.svg/i.test(src));
+    if (!found) return;
+    const url = /^https?:/.test(found)
+      ? found.replace(/github\.com\/([^/]+\/[^/]+)\/blob\//, "raw.githubusercontent.com/$1/")
+      : base + found.replace(/^(\.\/|\/)+/, "");
+    const test = new Image();
+    test.onload = () => { img.src = url; box.appendChild(img); };
+    test.src = url;
+  } catch (e) {}
+}
+
+async function loadRepos() {
+  try {
+    const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`);
+    if (!res.ok) throw new Error(res.status);
+    const skip = [USER, USER + ".github.io"].map(s => s.toLowerCase());
+    let repos = (await res.json()).filter(r => !r.fork && !skip.includes(r.name.toLowerCase()));
+
+    featured.forEach((p, i) => {
+      const repo = repos.find(r => p.repo ? r.name === p.repo : p.keys.some(k => r.name.toLowerCase().includes(k)));
+      if (!repo) return;
+      addImage($("#thumb" + i), repo);
+      $("#links" + i).insertAdjacentHTML("afterbegin", link("Source Code", repo.html_url));
+      repos = repos.filter(r => r !== repo);
+    });
+
+    $("#status").textContent = repos.length ? "" : "More projects coming soon.";
+    repos.forEach(repo => {
+      const card = document.createElement("article");
+      card.className = "card project";
+      card.innerHTML = `
+        <div class="thumb">💻</div>
+        <div class="body">
+          <h3>${esc(repo.name.replace(/[-_]/g, " "))}</h3>
+          <p class="muted">${esc(repo.description || "View the code and details on GitHub.")}</p>
+          ${repo.language ? tags([repo.language]) : ""}
+          <div class="links">
+            ${link("Code", repo.html_url)}
+            ${repo.homepage ? link("Live Demo", repo.homepage) : ""}
+          </div>
+        </div>`;
+      $("#repos").appendChild(card);
+      addImage(card.querySelector(".thumb"), repo);
+    });
+  } catch (e) {
+    $("#status").innerHTML = `Couldn't load repositories right now. ${link("View them on GitHub", "https://github.com/" + USER)}`;
+  }
+}
+loadRepos();
+
+const roles = ["AI/ML Engineering Student", "Generative AI Developer", "LLM & RAG Builder"];
+let r = 0, c = 0, deleting = false;
+(function type() {
+  c += deleting ? -1 : 1;
+  $("#typed").textContent = roles[r].slice(0, c) + "|";
+  let wait = deleting ? 40 : 90;
+  if (!deleting && c === roles[r].length) { deleting = true; wait = 1500; }
+  else if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; wait = 300; }
+  setTimeout(type, wait);
+})();
+
+const observer = new IntersectionObserver(items => items.forEach(e => e.isIntersecting && e.target.classList.add("show")));
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+$("#menu").onclick = () => $("nav ul").classList.toggle("open");
+document.querySelectorAll("nav ul a").forEach(a => a.onclick = () => $("nav ul").classList.remove("open"));
+</script>
+</body>
+</html>
